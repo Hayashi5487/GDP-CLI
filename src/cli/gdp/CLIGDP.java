@@ -39,6 +39,12 @@ public class CLIGDP {
                 case 2:
                     afficherDepenses(depenses);
                     break;
+                case 3:
+                    afficherTotal(depenses);
+                    break;
+                case 4:
+                    filtrerParCategorie(sc, depenses);
+                    break;
                 case 0:
                     System.out.println("Au revoir");
                     break;
@@ -56,6 +62,8 @@ public class CLIGDP {
         System.out.println("Gestionnaire de depenses");
         System.out.println("1 : Ajouter une depense");
         System.out.println("2 : Afficher toutes les depenses");
+        System.out.println("3 : Afficher le total des depenses");
+        System.out.println("4 : Filtrer par categorie");
         System.out.println("0 : quitter");
     }
     
@@ -88,5 +96,34 @@ public class CLIGDP {
         for (int i = 0; i < depenses.size(); i++) {
             System.out.println((i+1) + ". " + depenses.get(i));
         }
-    }    
+    }
+    
+    private static void afficherTotal(ArrayList<Depense> depenses) {
+        double total = 0;
+        for (Depense d : depenses) {
+            total += d.getMontant();
+        }
+        System.out.printf("Total des depenses : %.2f euros%n", total);
+    }
+    
+    private static void filtrerParCategorie(Scanner sc, ArrayList<Depense> depenses) {
+        if (depenses.isEmpty()) {
+            System.out.println("Aucune depense enregistree");
+            return;
+        }
+        System.out.println("Categorie a chercher : ");
+        String recherche = sc.nextLine().trim();
+        
+        boolean trouvee = false;
+        System.out.println("Depenses dans la categorie" + recherche);
+        for (Depense d : depenses) {
+            if (d.getCategorie().equalsIgnoreCase(recherche)) {
+                System.out.println("- " + d);
+                trouvee = true;
+            }
+        }
+        if (!trouvee) {
+            System.out.println("Aucune depense trouvee pour cette categorie");
+        }
+    }
 }

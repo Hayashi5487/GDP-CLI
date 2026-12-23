@@ -40,6 +40,6 @@ public class Depense {
     
     @Override
     public String toString() {
-        return String.format("[%s] %.2f € | %s | %s", date, montant, categorie, description);
+        return String.format("[%s] %.2f euros | %s | %s", date, montant, categorie, description);
     }
 }
