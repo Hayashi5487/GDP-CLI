@@ -22,6 +22,13 @@ public class Depense {
         this.date = LocalDate.now();
     }
     
+    public Depense(double montant, String categorie, String description, LocalDate date) {
+        this.montant = montant;
+        this.categorie = categorie;
+        this.description = description;
+        this.date = date;
+    }
+    
     public double getMontant() {
         return montant;
     }
